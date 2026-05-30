@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>从0到1项目 - 房宇航</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  color: #1d1d1f;
+  line-height: 1.75;
+  min-height: 100vh;
+}
+.back-btn {
+  position: fixed;
+  top: 28px;
+  left: 28px;
+  background: none;
+  color: #6e6e73;
+  padding: 8px 0;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 0;
+  z-index: 100;
+  transition: color 0.2s;
+  letter-spacing: 0;
+}
+.back-btn:hover { color: #0071e3; }
+.hero {
+  padding: 100px 24px 32px;
+  text-align: left;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.hero h1 {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.hero .subtitle {
+  font-size: 16px;
+  color: #6e6e73;
+  font-weight: 400;
+}
+.content {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 24px 60px;
+}
+.section {
+  padding: 0;
+  margin-bottom: 24px;
+}
+.section h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  margin-top: 32px;
+  color: #1d1d1f;
+}
+.section h2:first-child { margin-top: 0; }
+.section h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  margin-top: 28px;
+  color: #1d1d1f;
+}
+.section h3:first-child { margin-top: 0; }
+.section p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #424245;
+  margin-bottom: 12px;
+}
+.section p:last-child { margin-bottom: 0; }
+.section ul {
+  margin: 12px 0;
+  padding-left: 20px;
+}
+.section li {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #424245;
+  margin-bottom: 6px;
+}
+.section strong { color: #1d1d1f; }
+.quote {
+  border-left: 3px solid #0071e3;
+  padding: 12px 16px;
+  margin: 16px 0;
+  background: transparent;
+  font-style: normal;
+  font-size: 15px;
+  color: #424245;
+  line-height: 1.75;
+}
+.timeline {
+  position: relative;
+  padding-left: 24px;
+  margin: 20px 0;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #e5e5e7;
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #f5f5f7;
+}
+.timeline-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  background: #0071e3;
+  border-radius: 50%;
+}
+.timeline-item h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #1d1d1f;
+}
+.timeline-item p {
+  font-size: 15px;
+  color: #424245;
+  margin-bottom: 4px;
+  line-height: 1.75;
+}
+.timeline-item p:last-child { margin-bottom: 0; }
+.product-list {
+  margin: 20px 0;
+}
+.product-item {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f5f5f7;
+}
+.product-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.product-item h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #1d1d1f;
+}
+.product-item p {
+  font-size: 15px;
+  color: #424245;
+  line-height: 1.75;
+  margin-bottom: 6px;
+}
+.product-item p:last-child { margin-bottom: 0; }
+.highlight-box {
+  margin: 24px 0;
+  padding: 20px 0;
+  border-top: 1px solid #e5e5e7;
+  border-bottom: 1px solid #e5e5e7;
+}
+.highlight-box h2 { font-size: 18px; }
+.highlight-box p { font-size: 15px; color: #424245; line-height: 1.75; margin-bottom: 12px; }
+.highlight-box p:last-child { margin-bottom: 0; }
+.footer {
+  text-align: center;
+  padding: 40px 24px;
+  color: #6e6e73;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<a href="index.html" class="back-btn">&larr; 返回主页</a>
+
+<div class="hero">
+  <h1>从0到1项目</h1>
+  <p class="subtitle">少年得志项目组 &middot; 通识教育 &middot; 从想法到落地</p>
+</div>
+
+<div class="content">
+
+  <div class="section">
+    <p>我之前的专业是电子信息工程，但上了大学之后，面对效率和内容质量堪忧的课堂、形式主义的制度、压抑地逼迫考研的环境，我发现大学教育不能给我带来实际的收获了。再加上我会说话、长得帅，那时我的中心全部在教育上，现实逼迫我去思考好的教育应该是什么样的。也是那时我开始关注人的发展、研究心理学、开始谋划创业。</p>
+    <p>但是我什么都不懂，照葫芦画瓢我开始确定项目的愿景、使命、价值观，开始参加各种线下的创业分享会，开始抓住各种机会路演，开始号召所有可能的朋友来加入我的团队，开始确定产品形态。</p>
+    <p>我创立了少年得志项目组。想要做通识教育，科普大学专业。</p>
+    <p>我的产品有3个：线上音频课、科普玩具、移动博物馆展会。</p>
+    <p>线上音频课：《中国大学专业百科全书》青少年版，仿照得到app，从专业历史、内容、前景、冷知识这些角度，面对初高中生做科普。一共做了电子信息、计算机、金融、法律、管理、历史、新媒体这几个课程，每个课程分为3节15分钟的。但是最终质量一般。</p>
+    <p>科普玩具：因为目的是科普专业，所以想着能不能把专业知识装进盒子里。比如把天气、电流、植物昆虫、历史事件等等这些都装进去。做了很多美好的构想，但是最终只实现了萤火虫饲养盒、瓢虫吃蚜虫饲养盒这两者。并各自量产50个，大部分都送朋友老师了。</p>
+    <p>移动博物馆展会：这个最重要。和前面两者不一样，这个真实地面对了市场和商业。再一次旅游中，我在长沙看到了昆虫科普展。我就突然觉得我们的项目应该先从线下做起，能够快速验证、快速积累客户。</p>
+    <p>于是我确定要做<strong>森林精灵萤火虫科普展</strong>。我开始设计展会内容、了解布展与陈列、开始做整个展会的平面、3d设计、管理物料、招募兼职并培训、对接商场场地、对接自媒体和各大平台上我们的团购。</p>
+    <p>没想到竟然做成了！其中我最自豪的设计有两个：</p>
+    <p>1、萤火虫生命之树：把两万多只萤火虫通过透明玻璃瓶，悬挂在树上，放在一个漆黑无光的房间里。最终的效果是一个充满星星点点微光的生命之树。</p>
+    <p>2、萤火虫的一生生态缸：把水生、陆生萤火虫、幼虫、蛹、成虫、食物（白玉蜗牛，没错萤火虫是吃蜗牛的）都饲养在一个超大的生态缸里，相当于是建了一个微缩的萤火虫栖息地。</p>
+    <p>以上所有事情当然不是我一个人做的，严格来说，我的身份应该是项目经理＋产品经理，负责做决策、制定标准、审核成果、推动项目顺利落地。</p>
+    <p>但是最终在一年后，我宣布关闭这个项目了。理由是亏损＋压力。</p>
+    <p>尝试、探索和创新都能让你学到很多，这些来自于你的勇气。</p>
+    <p>压力、挫折、愤怒也能让你学到很多，但这些取决于你的韧性。</p>
+    <p>在这个项目当中，除了从0到1方法论，我学到了更宝贵的是：</p>
+    <p>如何平衡自己生活的各个课题：经济、关系、健康、事业、学业。</p>
+    <p>如何做好风险控制：提前预设种种可能性、设立决策和退出机制。</p>
+    <p>但是，</p>
+    <p>一年半之后，我又忍不住去做从0到1的项目了。这一次我更倾向于做超级个体、一人公司。我开始变成ai重度用户，设计自己的工作流。</p>
+    <p><strong>悟已往之不谏，知来者之可追。</strong></p>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p>房宇航 &middot; 心理学 &times; 产品 &times; AI</p>
+</div>
+
+</body>
+</html>

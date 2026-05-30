@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>房宇航</title>
+<meta name="description" content="心理学 × 产品 × AI">
+<meta name="theme-color" content="#f9f9f9">
+<link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background-color: #f9f9f9;
+  font-family: Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+.svg-container { width: 1400px; }
+svg { width: 1400px; height: auto; display: block; }
+text { font-family: Helvetica, Arial, sans-serif; font-weight: 700; }
+.link { fill: #00f; text-decoration: underline; text-decoration-thickness: 3px; text-decoration-skip-ink: none; cursor: pointer; }
+a:hover .link { text-decoration: none; }
+.about { fill: #000; }
+canvas { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1000; }
+html.js .svg-container { visibility: hidden; }
+body.physics-active canvas { display: block; }
+.icons { position: fixed; bottom: 12px; left: 12px; display: flex; gap: 4px; }
+.icons img { width: 48px; height: 48px; border-radius: 0; }
+.icons img:nth-child(1) { transform: rotate(5deg); }
+.icons img:nth-child(2) { transform: rotate(-5deg); }
+.illegal-links {
+  position: fixed; bottom: 0; right: 0; width: 480px; height: 160px;
+  font-size: 28px; font-weight: 400;
+  font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Chalkboard", "Marker Felt", cursive;
+  text-transform: none; z-index: 1001; pointer-events: none;
+  visibility: hidden;
+}
+@keyframes illegal-cycle { 0%{color:#00f} 33%{color:#f00} 66%{color:#ff0} 100%{color:#00f} }
+.illegal-links a {
+  position: absolute; color: #00f; text-decoration: underline; text-decoration-thickness: 1px;
+  white-space: nowrap; transform-origin: center; pointer-events: auto;
+}
+.illegal-links a:hover { text-decoration: none; animation: illegal-cycle 0.3s step-end infinite; }
+.illegal-links a:nth-of-type(1) { right: 67px; bottom: 9px; transform: rotate(-16deg); }
+.illegal-links a:nth-of-type(2) { right: 10px; bottom: 0; transform: none; }
+.copy-toast {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2000;
+  background: #000; color: #fff; padding: 12px 24px; border-radius: 8px;
+  font-size: 15px; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  opacity: 0; transition: opacity 0.3s; pointer-events: none;
+}
+.copy-toast.show { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  canvas { display: none !important; }
+  html.js .svg-container { visibility: visible !important; }
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="svg-container">
+  <svg viewBox="0 600 3024 1100" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+    <rect width="3024" height="1964" fill="#f9f9f9"/>
+
+    <!-- Avatar -->
+    <image x="1383" y="1045" width="448" height="448" href="avatar_original.jpg"/>
+
+    <!-- Word cloud — labels surround the avatar (left, right, top) — NOT below -->
+    <!-- Avatar: x=1383, y=1045, 448x448 → spans x=1383~1831, y=1045~1493 -->
+
+    <!-- TOP area (above avatar y=1045) -->
+    <text class="about" transform="rotate(-6, 500, 680)" x="350" y="700" font-size="224" font-weight="900">Bonjour!</text>
+
+    <text class="about" transform="rotate(5, 1250, 730)" x="1170" y="730" font-size="58">INTJ</text>
+    <text class="about" transform="rotate(8, 1600, 800)" x="1520" y="810" font-size="42">我不是为了输赢，我就是认真</text>
+    <text class="about" transform="rotate(-12, 700, 820)" x="620" y="830" font-size="48">AI-native产品经理</text>
+
+    <a href="detail-bonjour.html">
+      <text class="link" transform="rotate(-10, 1000, 900)" x="920" y="910" font-size="48">为什么选择Bonjour！ ▶</text>
+    </a>
+    <text class="about" transform="rotate(-6, 1450, 920)" x="1370" y="930" font-size="38">Ni-Fi-Te-Se</text>
+    <text class="about" transform="rotate(12, 800, 980)" x="720" y="990" font-size="38">冰块般的男人</text>
+
+    <!-- LEFT of avatar (x < 1383) -->
+    <a href="detail-project.html">
+      <text class="link" transform="rotate(-8, 1100, 1010)" x="1020" y="1020" font-size="45">从0到1项目 ▶</text>
+    </a>
+    <text class="about" transform="rotate(6, 520, 1060)" x="440" y="1070" font-size="35">把心理学当作母语</text>
+
+    <a href="detail-career-worldview.html">
+      <text class="link" transform="rotate(4, 820, 1120)" x="740" y="1130" font-size="42">职业世界观 ▶</text>
+    </a>
+    <text class="about" transform="rotate(-16, 620, 1200)" x="540" y="1210" font-size="32">从0到1专业户</text>
+
+    <!-- RIGHT of avatar (x > 1831) -->
+    <a href="detail-first-principles.html">
+      <text class="link" transform="rotate(-8, 2050, 680)" x="1950" y="690" font-size="61">第一性原理 ▶</text>
+    </a>
+    <text class="about" transform="rotate(15, 1750, 740)" x="1670" y="750" font-size="36">一人公司练习生</text>
+
+    <a href="detail-product-analysis.html">
+      <text class="link" transform="rotate(-5, 1950, 1000)" x="1870" y="1010" font-size="35">过去的产品分析 ▶</text>
+    </a>
+    <text class="about" transform="rotate(10, 1950, 1150)" x="1870" y="1160" font-size="32">数据驱动</text>
+  </svg>
+</div>
+<canvas></canvas>
+
+<div class="icons">
+  <img src="fcknzs.png" alt="fuck nazis">
+  <img src="fckafd.png" alt="fuck afd">
+</div>
+<div class="illegal-links">
+  <a href="javascript:void(0)" onclick="copyContact('email')">邮箱</a>
+  <a href="javascript:void(0)" onclick="copyContact('phone')">电话</a>
+</div>
+<div class="copy-toast" id="copyToast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
+<script>
+(function() {
+  'use strict';
+
+  var GRAVITY = 0.25, PENDULUM_RELEASE = 8000, FONT_SIZE_BASE = 28;
+  var RESTITUTION_TEXT = 0.4, FRICTION_TEXT = 0.007, AIR_TEXT = 0.001, WALL_THICKNESS = 50;
+
+  var Engine = Matter.Engine, Bodies = Matter.Bodies, Body = Matter.Body,
+      Composite = Matter.Composite, Runner = Matter.Runner,
+      Mouse = Matter.Mouse, MouseConstraint = Matter.MouseConstraint,
+      Constraint = Matter.Constraint, Events = Matter.Events;
+
+  var canvas = document.querySelector('canvas');
+  var svg    = document.querySelector('svg');
+  var dpr    = window.devicePixelRatio || 1;
+  var ctx    = canvas.getContext('2d');
+
+  var hoveredLink = null, mouseDownPos = null;
+
+  var svgRect = svg.getBoundingClientRect();
+  var vb      = svg.viewBox.baseVal;
+  var vbScale = Math.min(svgRect.width / vb.width, svgRect.height / vb.height);
+  var offsetX = svgRect.left + (svgRect.width  - vb.width  * vbScale) / 2 - vb.x * vbScale;
+  var offsetY = svgRect.top  + (svgRect.height - vb.height * vbScale) / 2 - vb.y * vbScale;
+  var fontSize = Math.round(FONT_SIZE_BASE * vbScale);
+
+  var measure = document.createElement('canvas').getContext('2d');
+
+  // === Load actual avatar photo ===
+  var avatarImg = new Image();
+  avatarImg.src = 'avatar_original.jpg';
+
+  // Load icon images
+  var iconSrcs = [].slice.call(document.querySelectorAll('.icons img')).map(function(img) { return img.src; });
+  var iconImgs = iconSrcs.map(function(src) { var i = new Image(); i.src = src; return i; });
+
+  // Illegal links
+  var illegalEl = document.querySelector('.illegal-links');
+  var illegalAnchors = illegalEl ? [].slice.call(illegalEl.querySelectorAll('a')) : [];
+  var illegalMeasure = document.createElement('canvas').getContext('2d');
+  illegalMeasure.font = '400 28px "Comic Sans MS","Comic Sans","Chalkboard SE","Chalkboard","Marker Felt",cursive';
+
+  var cssAngle = function(el) {
+    var m = getComputedStyle(el).transform.match(/matrix\(([^)]+)\)/);
+    if (!m) return 0;
+    var p = m[1].split(',').map(parseFloat);
+    return Math.atan2(p[1], p[0]);
+  };
+
+  var illegalItems = illegalAnchors.map(function(a) {
+    var r = a.getBoundingClientRect(), label = a.textContent.trim();
+    var tw = illegalMeasure.measureText(label).width;
+    return { label:label, x:r.left+r.width/2, y:r.top+r.height/2, w:Math.max(tw,10), h:28,
+             tw:tw, angle:cssAngle(a), isLink:true, href:a.getAttribute('href'), fill:'#00f', fs:28 };
+  });
+
+  var iconRadius = 24;
+  var iconMeta = iconImgs.map(function(imgEl, idx) {
+    var el = document.querySelectorAll('.icons img')[idx];
+    var r  = el.getBoundingClientRect();
+    return { x:r.left+r.width/2, y:r.top+r.height/2, r:iconRadius, w:iconRadius*2, h:iconRadius*2,
+             isLink:false, href:null, isIcon:true,
+             angle:idx===0 ? 5*Math.PI/180 : -5*Math.PI/180, imgEl:imgEl, fs:0 };
+  });
+
+  // SVG text items
+  var items = [].slice.call(document.querySelectorAll('svg text')).reduce(function(acc, el) {
+    var r = el.getBoundingClientRect();
+    if (!r.width && !r.height) return acc;
+    var a = el.closest('a'), ctm = el.getScreenCTM();
+    var label = el.textContent.trim();
+    var fs = parseFloat(getComputedStyle(el).fontSize) || FONT_SIZE_BASE;
+    var scaledFs = Math.round(fs * vbScale);
+    measure.font = 'bold ' + scaledFs + 'px Helvetica,Arial,sans-serif';
+    var tw = measure.measureText(label).width;
+    acc.push({ label:label, x:r.left+r.width/2, y:r.top+r.height/2,
+               w:Math.max(tw,20), h:Math.max(scaledFs,20), tw:tw,
+               angle:ctm ? Math.atan2(ctm.b, ctm.a) : 0,
+               isLink:!!a, href:a ? a.getAttribute('href') : null,
+               fill:a ? '#00f' : '#000', fs:scaledFs });
+    return acc;
+  }, []);
+
+  var resizeCanvas = function() {
+    canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
+    canvas.style.width = innerWidth + 'px'; canvas.style.height = innerHeight + 'px';
+    ctx.scale(dpr, dpr);
+  };
+
+  document.body.classList.add('physics-active');
+  resizeCanvas();
+
+  var engine = Engine.create({ gravity: { y: GRAVITY } });
+  engine.enableSleeping = false;
+  Runner.run(Runner.create(), engine);
+
+  var wall = function(x, y, w, h) { return Bodies.rectangle(x, y, w, h, { isStatic: true }); };
+  Composite.add(engine.world, [
+    wall(innerWidth/2, innerHeight+WALL_THICKNESS/2, innerWidth*2, WALL_THICKNESS),
+    wall(innerWidth/2, -WALL_THICKNESS/2, innerWidth*2, WALL_THICKNESS),
+    wall(-WALL_THICKNESS/2, innerHeight/2, WALL_THICKNESS, innerHeight*2),
+    wall(innerWidth+WALL_THICKNESS/2, innerHeight/2, WALL_THICKNESS, innerHeight*2)
+  ]);
+
+  // Text bodies
+  var bodies = items.map(function(item) {
+    var b = Bodies.rectangle(item.x, item.y, item.w, item.h, {
+      restitution: RESTITUTION_TEXT, friction: FRICTION_TEXT, frictionAir: AIR_TEXT,
+      angle: item.angle, collisionFilter: { category: 0x0001, mask: 0x0001 | 0x0002 | 0x0004 },
+      sleepThreshold: Infinity
+    });
+    b._meta = item; Body.setStatic(b, true); return b;
+  });
+  Composite.add(engine.world, bodies);
+
+  // Illegal bodies
+  var illegalBodies = illegalItems.map(function(item) {
+    var b = Bodies.rectangle(item.x, item.y, item.w, item.h, {
+      restitution: RESTITUTION_TEXT, friction: FRICTION_TEXT, frictionAir: AIR_TEXT,
+      angle: item.angle, collisionFilter: { category: 0x0001, mask: 0x0001 | 0x0002 | 0x0004 }
+    });
+    b._meta = item; Body.setStatic(b, true); return b;
+  });
+  Composite.add(engine.world, illegalBodies);
+
+  // Icon bodies
+  var iconBodies = iconMeta.map(function(meta) {
+    var b = Bodies.rectangle(meta.x, meta.y, meta.w, meta.h, {
+      angle: meta.angle, restitution: 0.75, friction: 0.05, frictionAir: 0.01,
+      collisionFilter: { category: 0x0004, mask: 0x0001 | 0x0002 | 0x0004 }
+    });
+    b._meta = meta; Body.setStatic(b, true); return b;
+  });
+  Composite.add(engine.world, iconBodies);
+
+  // Photo body — same physics as text, fully draggable
+  var photoEl = document.querySelector('image');
+  var pw  = parseFloat(photoEl.getAttribute('width')) * vbScale;
+  var ph  = parseFloat(photoEl.getAttribute('height')) * vbScale;
+  var pcx = offsetX + parseFloat(photoEl.getAttribute('x')) * vbScale + pw / 2;
+  var pcy = offsetY + parseFloat(photoEl.getAttribute('y')) * vbScale + ph / 2;
+
+  var photoBody = Bodies.rectangle(pcx, pcy, pw, ph, {
+    restitution: 0.5, friction: 0.02, frictionAir: 0.005,
+    collisionFilter: { category: 0x0002, mask: 0x0001 | 0x0004 },
+    sleepThreshold: Infinity
+  });
+  Body.setStatic(photoBody, true);
+  Composite.add(engine.world, photoBody);
+
+  var linkBodies  = bodies.filter(function(b) { return  b._meta.isLink; });
+  var staticBodies = new Set([].concat(bodies, illegalBodies, iconBodies, [photoBody]));
+
+  // Find INTJ body for pendulum animation
+  var pendulumBody = bodies.find(function(b) { return b._meta.label.indexOf('INTJ') !== -1; }) || linkBodies[0];
+
+  var drop = function(b) {
+    Body.setStatic(b, false);
+    Body.setVelocity(b, { x: 0, y: 0 });
+    Body.setAngularVelocity(b, 0);
+    b.positionImpulse.x = 0; b.positionImpulse.y = 0;
+  };
+
+  var triggered = false, currentPendulum = null, pendingDragBody = null, dragStartPos = null;
+
+  var freeDragBody = function(body) {
+    if (body._meta && body._meta.isLink) {
+      triggered = true; clearTimeout(autoTrigger);
+      if (currentPendulum) { Composite.remove(engine.world, currentPendulum); currentPendulum = null; }
+    }
+    if (body.isStatic) { staticBodies.delete(body); drop(body); }
+  };
+
+  var contactBody = pendulumBody;
+
+  var triggerAnimation = function() {
+    if (triggered || !contactBody) return;
+    triggered = true; clearTimeout(autoTrigger);
+    staticBodies.delete(contactBody);
+    Body.setStatic(contactBody, false);
+    var lx = contactBody._meta.w / 2, ly = contactBody._meta.h / 2;
+    // Anchor at top-left corner for natural pendulum swing
+    currentPendulum = Constraint.create({
+      pointA: { x: contactBody.position.x - lx, y: contactBody.position.y - ly },
+      bodyB: contactBody, pointB: { x: -lx, y: -ly },
+      stiffness: 0.1, damping: 0.05, length: 0
+    });
+    Composite.add(engine.world, currentPendulum);
+    Body.setVelocity(contactBody, { x: 0, y: 0 });
+    setTimeout(function() {
+      if (currentPendulum) { Composite.remove(engine.world, currentPendulum); currentPendulum = null; }
+      drop(contactBody);
+    }, PENDULUM_RELEASE);
+  };
+
+  // Auto-trigger after 2 seconds
+  var autoTrigger = null;
+  if (!document.hidden) autoTrigger = setTimeout(triggerAnimation, 2000);
+  document.addEventListener('visibilitychange', function() {
+    if (triggered) return;
+    if (document.hidden) clearTimeout(autoTrigger); else triggerAnimation();
+  });
+
+  var mouse = Mouse.create(canvas);
+  mouse.pixelRatio = dpr;
+  var mouseConstraint = MouseConstraint.create(engine, {
+    mouse: mouse, constraint: { stiffness: 0.9, damping: 0.1 }
+  });
+  Composite.add(engine.world, mouseConstraint);
+
+  // ALL bodies are draggable — including photoBody
+  Events.on(mouseConstraint, 'startdrag', function(e) {
+    if (e.body.isSleeping) Matter.Sleeping.set(e.body, false);
+    if (staticBodies.has(e.body)) { staticBodies.delete(e.body); drop(e.body); }
+    pendingDragBody = e.body;
+    dragStartPos = { x: mouse.position.x, y: mouse.position.y };
+  });
+
+  Events.on(mouseConstraint, 'enddrag', function() {
+    pendingDragBody = null; dragStartPos = null;
+  });
+
+  Events.on(engine, 'collisionStart', function(e) {
+    e.pairs.forEach(function(pair) {
+      var a = pair.bodyA, b = pair.bodyB;
+      // Skip collision response if either body is the pendulum (INTJ swinging)
+      if (a === contactBody || b === contactBody) return;
+      // Only drop static bodies when hit by a user-dragged body, not during pendulum swing
+      if (!a.isStatic && staticBodies.has(b)) {
+        staticBodies.delete(b);
+        if (b._meta && b._meta.isLink) { triggered = true; clearTimeout(autoTrigger); }
+        drop(b);
+      }
+      if (!b.isStatic && staticBodies.has(a)) {
+        staticBodies.delete(a);
+        if (a._meta && a._meta.isLink) { triggered = true; clearTimeout(autoTrigger); }
+        drop(a);
+      }
+    });
+  });
+
+  canvas.addEventListener('mousedown', function(e) { mouseDownPos = { x: e.clientX, y: e.clientY }; });
+
+  canvas.addEventListener('click', function(e) {
+    if (!mouseDownPos) return;
+    if (Math.pow(e.clientX - mouseDownPos.x, 2) + Math.pow(e.clientY - mouseDownPos.y, 2) > 25) return;
+    var allClickable = linkBodies.concat(illegalBodies.filter(function(b) { return b._meta.isLink; }));
+    var hit = allClickable.find(function(b) { return hitTest(b, e.clientX, e.clientY); });
+    if (hit && hit._meta.href) {
+      if (hit._meta.label === '邮箱') { copyContact('email'); return; }
+      if (hit._meta.label === '电话') { copyContact('phone'); return; }
+      if (hit._meta.href.indexOf('E:/') === 0 || hit._meta.href.indexOf('C:/') === 0)
+        window.open('file:///' + hit._meta.href.replace(/\\/g, '/'), '_blank');
+      else location.href = hit._meta.href;
+    }
+  });
+
+  canvas.addEventListener('mousemove', function(e) {
+    if (!triggered && contactBody && hitTest(contactBody, e.clientX, e.clientY)) triggerAnimation();
+    if (pendingDragBody) {
+      var dx = mouse.position.x - dragStartPos.x, dy = mouse.position.y - dragStartPos.y;
+      if (dx*dx + dy*dy > 25) { var body = pendingDragBody; pendingDragBody = null; dragStartPos = null; freeDragBody(body); }
+    }
+    var allClickable = linkBodies.concat(illegalBodies.filter(function(b) { return b._meta.isLink; }));
+    hoveredLink = allClickable.find(function(b) { return hitTest(b, e.clientX, e.clientY); }) || null;
+    var anyBody = bodies.find(function(b) { return hitTest(b, e.clientX, e.clientY); });
+    var anyIcon = iconBodies.find(function(b) { return hitTest(b, e.clientX, e.clientY); });
+    var onPhoto = hitTest(photoBody, e.clientX, e.clientY);
+    canvas.style.cursor = (hoveredLink || anyBody || anyIcon || onPhoto) ? 'pointer' : 'default';
+  });
+
+  function hitTest(b, cx, cy) {
+    var dx = cx - b.position.x, dy = cy - b.position.y;
+    var cos = Math.cos(-b.angle), sin = Math.sin(-b.angle);
+    var lx = dx * cos - dy * sin, ly = dx * sin + dy * cos;
+    return Math.abs(lx) < b._meta.w / 2 + 5 && Math.abs(ly) < b._meta.h / 2 + 5;
+  }
+
+  window.addEventListener('resize', function() {
+    resizeCanvas();
+    svgRect = svg.getBoundingClientRect();
+    vbScale = Math.min(svgRect.width / vb.width, svgRect.height / vb.height);
+    offsetX = svgRect.left + (svgRect.width - vb.width * vbScale) / 2 - vb.x * vbScale;
+    offsetY = svgRect.top + (svgRect.height - vb.height * vbScale) / 2 - vb.y * vbScale;
+    fontSize = Math.round(FONT_SIZE_BASE * vbScale);
+  });
+
+  var underlineThickness = Math.max(2, fontSize * 0.07);
+  var underlineOffsetY   = fontSize * 0.38;
+  var illegalUT = Math.max(1, 28 * 0.07);
+  var illegalUOY = 28 * 0.38;
+
+  var illegalColorAt = function(elapsed) {
+    var phase = Math.floor((elapsed % 300) / 100);
+    return phase === 0 ? '#f00' : phase === 1 ? '#ff0' : '#00f';
+  };
+  var illegalHoveredBody = null, illegalHoverStartTime = 0;
+
+  var loop = function() {
+    Engine.update(engine, 1000 / 60);
+    ctx.fillStyle = '#f9f9f9';
+    ctx.fillRect(0, 0, innerWidth, innerHeight);
+
+    // Icons
+    iconBodies.forEach(function(b) {
+      var m = b._meta; if (!m.imgEl.complete) return;
+      ctx.save(); ctx.translate(b.position.x, b.position.y); ctx.rotate(b.angle);
+      ctx.drawImage(m.imgEl, -m.r, -m.r, m.r*2, m.r*2); ctx.restore();
+    });
+
+    // Avatar
+    if (avatarImg.complete) {
+      ctx.save(); ctx.translate(photoBody.position.x, photoBody.position.y); ctx.rotate(photoBody.angle);
+      ctx.drawImage(avatarImg, -pw/2, -ph/2, pw, ph); ctx.restore();
+    }
+
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+
+    // Text bodies
+    bodies.forEach(function(b) {
+      var m = b._meta;
+      ctx.save(); ctx.translate(b.position.x, b.position.y); ctx.rotate(b.angle);
+      ctx.font = 'bold ' + m.fs + 'px Helvetica,Arial,sans-serif';
+      ctx.fillStyle = m.fill;
+      if (m.isLink && b !== hoveredLink) ctx.fillRect(-m.tw/2, underlineOffsetY, m.tw, underlineThickness);
+      ctx.fillText(m.label, 0, 0); ctx.restore();
+    });
+
+    // Illegal links
+    var newIH = null;
+    illegalBodies.forEach(function(b) { if (b._meta.isLink && b === hoveredLink) newIH = b; });
+    if (newIH !== illegalHoveredBody) { illegalHoveredBody = newIH; illegalHoverStartTime = performance.now(); }
+    ctx.font = '400 28px "Comic Sans MS","Comic Sans","Chalkboard SE","Chalkboard","Marker Felt",cursive';
+    illegalBodies.forEach(function(b) {
+      var m = b._meta;
+      var fill = (b === illegalHoveredBody) ? illegalColorAt(performance.now() - illegalHoverStartTime) : m.fill;
+      ctx.save(); ctx.translate(b.position.x, b.position.y); ctx.rotate(b.angle);
+      ctx.fillStyle = fill;
+      if (m.isLink && b !== hoveredLink) ctx.fillRect(-m.tw/2, illegalUOY+2, m.tw, illegalUT);
+      ctx.fillText(m.label, 0, 1.75); ctx.restore();
+    });
+
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+
+  window.copyContact = function(type) {
+    var text = type === 'email' ? '3166831387@qq.com' : '18951391402';
+    var msg = type === 'email' ? '已复制邮箱' : '已复制电话';
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(function() { showToast(msg); });
+    } else {
+      var ta = document.createElement('textarea'); ta.value = text;
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+      document.body.removeChild(ta); showToast(msg);
+    }
+  };
+  function showToast(msg) {
+    var t = document.getElementById('copyToast'); t.textContent = msg;
+    t.classList.add('show'); setTimeout(function() { t.classList.remove('show'); }, 1500);
+  }
+})();
+</script>
+</body>
+</html>
